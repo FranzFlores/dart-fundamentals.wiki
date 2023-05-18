@@ -12,3 +12,99 @@ Algunas de las características de dart son:
 * **bool:** Representa valores booleanos(Verdadero o Falso).
 * **String:** Representa cadenas de texto.
 * **dynamic:** Representa cualquier tipo de dato en tiempo de ejecución, lo que significa que él compilador no hará una verificación en tiempo de compilación, sin embargo, se recomienda su uso limitado. Por defecto es null.
+
+## Compuestos
+* **List:** Representa una colección ordenada de elementos. Se pueden tener elementos duplicados. Usa [ ]. 
+* **Set:** Representa una colección no ordenada de elementos únicos. Usa { }.
+* **Map:** Representa una colección de pares clave-valor (similares a objetos de JS). Usa { }.
+* **Iterable:** Representa una secuencia de elementos que se pueden recorrer en orden. Se suele usar para representar colecciones de datos como listas, conjuntos o mapas. Usa ( ).
+
+# Variables
+* **Tipo estático:** Se definen usando la sintaxis de tipo explícito y el valor asignado a la variable debe ser del mismo tipo o compatible con el tipo de la variable. Se comprueban en tiempo de compilación y no se pueden cambiar en tiempo de ejecución. 
+* **Tipo dinámico:** Se definen utilizando la sintaxis de tipo implícito y pueden contener cualquier tipo de datos. Los tipos de variables dinámicas se comprueban en tiempo de ejecución y se pueden cambiar en tiempo de ejecución.
+* **Modificadores de Variable:** Permiten definir variable con distintas características:
+  * **var:** Se utiliza para declarar una variable con un tipo de dato implícito, es decir, se determina automáticamente a partir del valor que se le asigna.
+  * **final:** Se utiliza para declarar una variable que solo se puede asignar una vez y no puede cambiar su valor después de la asignación. Estas variables se inicializan cuando se declaran o en el constructor de la clase en la que se declaran.
+  * **const:** Se utiliza para declarar una variable que es inmutable, es decir, que no se puede cambiar en tiempo de ejecución. Estas variables deben ser inicializadas con un valor constante en tiempo de compilación.
+  * **late:** Se utiliza para indicar que una variable será inicializada en algún momento antes de ser utilizada por primera vez en el código. Se diferencia de las anteriores debido a que no indica nada acerca del tipo de dato de la variable. Se debe inicializarla antes de usarse por primera vez.
+
+# Operadores Matemáticos
+Un operador es un símbolo que dice al compilador que debe realizar una tarea matemática, relacional o lógica y produce un resultado.
+
+| Operador |      Operación Matemática  |
+|----------|:-------------:|
+| +        |  Suma         |
+| -        |    Resta      |
+| *        | Multiplicación |
+| /        | División  |
+| %        | Residuo |
+| ~/       | División entera (resultado redondeado hacia abajo).|
+| ++       | Incremento en 1 |
+| --       | Decremento en 1 |
+
+# Operadores Lógicos
+
+| Operador |      Operación Lógica  |
+|----------|:-------------:|
+| >        |  Mayor que      |
+| <        |  Menor que      |
+| >=       |  Mayor o igual que |
+| <=       | Menor o igual que  |
+| ==       | Igual que      |
+| !-       |  Diferente que  |
+| ??       | Null-aware (nulo consciente) |
+
+# Condicionales
+Existen dos tipos de condicionales en dart:
+* **if:** Se utiliza para evaluar una expresión booleana y ejecutar un bloque de código si la expresión es verdadera.
+* **switch:** Se utiliza para evaluar una expresión y ejecutar diferentes bloques de código según el valor de la expresión.
+
+# Bucles
+Existen tres tipos de bucles en dart:
+* **for:** Se utiliza para iterar sobre una colección de elementos o realizar una tarea repetitiva un número específico de veces. Pueden ser de 3 tipos:
+  * **for clásico:** Se utiliza para iterar sobre una colección de elementos en orden secuencial.
+  * **for-in:** Se utiliza para iterar sobre una colección de elementos sin la necesidad de especificar una variable de índice o una condición de salida explícita
+  * **forEach():** Es un método que se puede utilizar en una lista o en cualquier objeto iterable para ejecutar una función en cada elemento de la colección. En dart es síncrono aunque si se usa él método de la clase Stream será asíncrono.
+* **while:** Se utiliza para realizar una tarea repetitiva mientras se cumple una condición específica.
+* **do-while:** Es similar al bucle while, pero la evaluación de la condición se realiza después de la primera ejecución del código, lo que garantiza que el código se ejecute al menos una vez.
+
+# Palabras Reservadas (break y continue)
+* **break:** Se utiliza dentro de las estructuras de control para cancelar la ejecución en caso de que se cumpla una condición específica. En él caso de los bucles, la ejecución se detiene y sigue con la siguiente instrucción después del bucle.
+* **continue:** Se utiliza dentro de las estructuras de control para saltar a la siguiente iteración del bucle inmediatamente cuando se cumple una condición específica.
+
+# Labels
+Es una característica de dart que permite etiquetar a las estructuras de flujo para facilitar su control desde otro lugar en el código. Para ello, se debe agregar una etiqueta seguida de dos puntos (:) antes de la estructura. Se recomienda su uso solo en casos estrictamente necesarios. 
+
+# Funciones
+Una función es una sección de código que se puede llamar o invocar desde otro lugar en el programa para realizar una tarea específica. Dentro de dart, las funciones son objetos de _primera clase_ es posible:
+* Pasar una función como argumento de otra función.
+* Asignar una función a una variable
+* Devolver como valor dentro de otra función.
+
+Algunas de las características de las funciones son las siguientes:
+* En caso de que no retornen ningún valor se definen con **void**. Caso contrario se usa él tipo de dato que retornan.
+* Pueden ser anónimas, es decir, sin un nombre específico.
+
+## Argumentos 
+Un argumento es un valor que se pasa a una función para ser usado dentro de la misma. Existen tres tipos de argumentos en dart: 
+* **Posicionales:** Se pasan a la función de acuerdo a su posición en la lista de argumentos. Son obligatorios.
+* **Con nombre:** Se pasan a la función usando su nombre y valor correspondiente. Son útiles en funciones con múltiples argumentos y es necesario especificar él tipo de dato que tiene él argumento.
+* **Opcionales:** Son argumentos que se pueden omitir al momento de llamar a la función. Pueden ser de dos tipos:
+  * **Con valor por defecto:** Son argumentos que tienen un valor predeterminado si no se proporciona ningún valor. Se usará dicho valor por defecto en la función.
+  * **Con operador nulo:** Son argumentos que pueden ser nulos y opcionales.
+
+## Funciones flecha
+* También son llamadas funciones lambda.
+* Son usadas para escribir él código de manera más concisa y legible.
+* Son útiles para ser pasadas como argumento en otras funciones como en los métodos map(), forEach(), etc.
+
+## Funciones callback
+* Es una función que se pasa como argumento a otra función y que se ejecuta después de que se complete la operación de la función principal.
+* Son usadas comúnmente para manejar eventos y respuestas de operaciones asíncronas como peticiones HTTP.
+
+
+
+
+
+
+
