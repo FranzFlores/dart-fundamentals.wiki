@@ -103,6 +103,78 @@ Un argumento es un valor que se pasa a una función para ser usado dentro de la 
 * Son usadas comúnmente para manejar eventos y respuestas de operaciones asíncronas como peticiones HTTP.
 
 
+# Tipos no comunes
+## Queue
+Es una estructura de datos que representa una cola o fila, la cual es una colección ordenada de datos en la cual los elementos se insertan en un extremo y se eliminan desde el otro extremo. Sigue un ordenamiento FIFO (primero en entrar, primero en salir).
+
+## Enum
+Es un tipo de dato que representa un conjunto fijo de constantes con nombre. Cada constante de un enum es un valor que representa una opción posible dentro de un conjunto. Son usados para mejorar la legibilidad y la claridad del código
+
+# Operaciones asíncronas
+La palabra reservada _Future_ se utiliza para trabajar con operaciones asíncronas, es decir, representa un valor que  estará disponible en algún momento en el futuro.
+En Dart, hay dos formas principales de procesar operaciones asíncronas:
+
+* **Future y async/await:** Mediante las palabras clave async y await es posible escribir código que se ejecutará de forma asíncrona sin tener que utilizar callbacks o promesas explícitamente. Es recomendado porque es más fácil de leer.
+
+* **Stream:** Un Stream es una secuencia de eventos, y se utiliza para representar flujos de datos que se emiten de forma asíncrona. Mediante Stream es posible manejar operaciones asíncronas que emiten múltiples valores, como las actualizaciones de una conexión a una base de datos en tiempo real. Algo a destacar en los stream es que no puede retornar valor sino emitirlo. Además para indicar que se usa un stream se puede usar la palabra reservada _async*_
+
+# Clases
+Una clase se define como una plantilla que se utiliza para crear objetos que encapsulan datos y comportamientos (atributos y métodos).
+
+## Constructores
+Un constructor se utiliza para inicializar los valores de las propiedades de una clase cuando se crea un objeto a partir de ella. Existen tres tipos de constructores:
+
+* **Constructor por defecto:** Es el constructor que se crea automáticamente cuando se define una clase y no se tiene otro constructor. El constructor por defecto no toma ningún parámetro y se utiliza para inicializar las propiedades de la clase con valores predeterminados.
+* **Constructor con nombre:** Se utiliza para crear objetos de una clase utilizando un nombre personalizado en lugar de utilizar el nombre de la clase.
+* **Constructor con parámetros opcionales:** Se utiliza para crear objetos de una clase con parámetros opcionales. Los parámetros opcionales pueden ser nombrados o posicionales.
+* **Constructor factory:** Es un tipo especial de constructor que permite retornar una instancia de una clase que ya ha sido creada previamente, es decir, no crea una nueva instancia de la clase sino que devuelve una instancia existente de la clase.En caso de que no exista una instancia, se creará una nueva. _No pueden modificar los atributos de la instancia que están retornando._
+
+Dentro de los constructores es posible incluir aserciones que son afirmaciones que permiten asegurar que una condición sea verdadera en tiempo de ejecución. Es útil para detectar errores en él código y garantiza que se cumplan condiciones del programa.
+
+### SuperConstructor
+En Dart, el super constructor hace referencia a un constructor que llama al constructor de la clase padre, desde la subclase, de esta manera, es posible inicializar los atributos de la clase padre, antes de agregar funcionalidades a una subclase.
+
+
+
+## Métodos estáticos
+* Es un método de una clase que se puede invocar sin necesidad de crear una instancia de la clase, es decir, un método estático pertenece a la clase en sí misma en lugar de pertenecer a una instancia de la clase.
+* Son útiles para implementar funcionalidades que no dependen de ninguna propiedad o estado de una instancia de la clase.
+
+# Patrón de diseño Sigleton
+Se utiliza para garantizar que una clase tenga una única instancia, y que esta instancia sea accesible desde cualquier punto de la aplicación. No permite que se tengan más instancias de esa clase. Algunos de los usos más comunes son:
+
+* Acceder a una base de datos o a una API externa de forma única desde diferentes partes de la aplicación.
+* Acceder a configuraciones de la aplicación que deben ser únicas.
+* Implementar un registro global de eventos o acciones realizadas en la aplicación.
+
+# Herencia
+En Dart, se permite realizar la herencia, que es un mecanismo que permite a una clase heredar propiedades y métodos de otra clase existente. Para ello, se utiliza la palabra reservada **extends**.
+
+# Clases Abstractas
+En Dart, una clase abstracta es una clase que no se puede instanciar directamente, sino que se utiliza como una clase base para otras clases. Se encarga de definir la  estructura o la interfaz que deben seguir las clases derivadas, pero no proporciona una implementación completa de sus métodos.
+
+Algunas ventajas de usar clases abstractas son:
+* Permiten compartir código en común a todas las clases que las implementan, haciendo que se reduzca la posibilidad de duplicación de código y permitiendo un mejor mantenimiento.
+* Permiten definir una estructura común para definir una jerarquía de clases, haciendo que él código sea más fácil de entender.
+* Permite usar POO para definir soluciones a problemas complejos.
+
+# Override
+La palabra reservada override en Dart se utiliza para indicar que un método en una subclase está sobrescribiendo un método con el mismo nombre y parámetros en la superclase. Es usado en POO, debido a que garantiza que él método de la subclase se implemente adecuadamente.
+
+# Mixin
+En Dart, un mixin es una manera de reutilizar y compartir código entre varias clases sin necesidad de heredar una clase padre común. Se suele usar para  agregar una funcionalidad específica a una clase sin tener que crear una jerarquía de herencia compleja.
+Algunas características de los mixins son:
+* No se pueden instanciar directamente al igual que las clases abstractas.
+* Se pueden implementar mediante la herencia mixta (implements y with)
+* **Importante:** Si se implementa él mixin usando la palabra reservada implements es necesario implementar todos los métodos definidos en el mixin, pero al usar with no es necesario implementar todos los métodos. 
+
+
+
+
+
+
+
+
 
 
 
